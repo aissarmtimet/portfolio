@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>Aïssar Mtimet – Portfolio</title>
+    <style>
+        :root {
+            --bg: #0a0c0f;
+            --bg2: #111418;
+            --bg3: #181d23;
+            --accent: #f5a623;
+            --accent2: #e8c96b;
+            --text: #e8e8e8;
+            --text-muted: #8a9ab0;
+            --border: rgba(245,166,35,0.18);
+            --card: #13181f;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Barlow', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ---- HEADER ---- */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 5vw;
+            height: 64px;
+            background: rgba(10,12,15,0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+        .logo {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        nav { display: flex; gap: 2rem; }
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+        nav a:hover { color: var(--accent); }
+
+        .menu-icon { display: none; font-size: 1.6rem; color: var(--accent); cursor: pointer; }
+
+        /* ---- HERO ---- */
+        #home {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 80px 5vw 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-grid-bg {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(245,166,35,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(245,166,35,0.04) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+        .hero-glow {
+            position: absolute;
+            width: 600px; height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+            top: 50%; left: 60%; transform: translate(-50%,-50%);
+            pointer-events: none;
+        }
+        .hero-inner {
+            display: flex; align-items: center; gap: 6vw;
+            max-width: 1100px; width: 100%; position: relative;
+        }
+        .hero-text { flex: 1; }
+        .hero-tag {
+            display: inline-block;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 4px 12px;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .hero-text h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #fff;
+        }
+        .hero-text h1 span { color: var(--accent); }
+        .hero-subtitle {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 1rem 0 1.5rem;
+        }
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            max-width: 480px;
+            margin-bottom: 2rem;
+        }
+        .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 12px 28px;
+            text-decoration: none;
+            transition: all 0.25s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #0a0c0f;
+        }
+        .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+        .btn-outline:hover { background: var(--accent); color: #0a0c0f; transform: translateY(-2px); }
+
+        .hero-avatar {
+            width: 260px; height: 260px; flex-shrink: 0;
+            border: 2px solid var(--accent);
+            position: relative;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--bg3);
+            overflow: hidden;
+        }
+        .hero-avatar::before {
+            content: '';
+            position: absolute; top: -2px; right: -2px; bottom: -2px; left: -2px;
+            background: linear-gradient(135deg, var(--accent) 0%, transparent 60%);
+            z-index: -1;
+        }
+        .avatar-initials {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--accent);
+            opacity: 0.35;
+        }
+        .avatar-icon {
+            position: absolute;
+            font-size: 7rem;
+            color: var(--accent);
+            opacity: 0.12;
+        }
+
+        /* ---- SECTIONS ---- */
+        section { padding: 90px 5vw; }
+        section:nth-child(even) { background: var(--bg2); }
+
+        .heading {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        .heading span { color: var(--accent); }
+        .section-line {
+            width: 60px; height: 3px;
+            background: var(--accent);
+            margin: 0 auto 3rem;
+        }
+
+        /* ---- ABOUT ---- */
+        .about-inner {
+            display: flex; gap: 5vw; align-items: flex-start;
+            max-width: 1000px; margin: 0 auto;
+        }
+        .about-text { flex: 1; }
+        .about-text p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+        .about-objective {
+            background: var(--card);
+            border-left: 3px solid var(--accent);
+            padding: 1.5rem 2rem;
+            margin-top: 1.5rem;
+        }
+        .about-objective h4 {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.7rem;
+        }
+        .about-objective p {
+            color: var(--text);
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        /* ---- TIMELINE ---- */
+        .timeline-wrap { max-width: 750px; margin: 0 auto; position: relative; }
+        .timeline-wrap::before {
+            content: '';
+            position: absolute;
+            left: 20px; top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+        }
+        .tl-item {
+            padding: 0 0 2.5rem 56px;
+            position: relative;
+        }
+        .tl-dot {
+            position: absolute;
+            left: 12px; top: 5px;
+            width: 18px; height: 18px;
+            border: 2px solid var(--accent);
+            background: var(--bg);
+            transform: rotate(45deg);
+        }
+        .tl-year {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            margin-bottom: 0.4rem;
+        }
+        .tl-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.2rem;
+        }
+        .tl-place {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        .tl-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ---- BTS CIEL ---- */
+        .bts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .bts-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 2rem;
+        }
+        .bts-card.main-card {
+            grid-column: 1 / -1;
+            border-color: var(--accent);
+        }
+        .bts-card h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .bts-card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* ---- SKILLS ---- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .skill-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+        .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+        .skill-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .skill-card h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.7rem;
+        }
+        .skill-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+        /* ---- EXPERIENCES ---- */
+        .exp-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }
+        .exp-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            display: flex; gap: 1.5rem; align-items: flex-start;
+            transition: border-color 0.25s;
+        }
+        .exp-card:hover { border-color: var(--accent); }
+        .exp-icon {
+            width: 48px; height: 48px; flex-shrink: 0;
+            background: rgba(245,166,35,0.1);
+            border: 1px solid var(--accent);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .exp-icon i { font-size: 1.5rem; color: var(--accent); }
+        .exp-body { flex: 1; }
+        .exp-body h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+        }
+        .exp-dates {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        .exp-body p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+        /* ---- CONTACT ---- */
+        .contact-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4vw;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+        .contact-item {
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--accent);
+            width: 40px;
+        }
+        .contact-item p { color: var(--text-muted); font-size: 0.95rem; }
+        .contact-item a { color: var(--text-muted); text-decoration: none; }
+        .contact-item a:hover { color: var(--accent); }
+        .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+        .contact-form input,
+        .contact-form textarea {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 12px 16px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus { border-color: var(--accent); }
+        .contact-form textarea { resize: vertical; min-height: 130px; }
+        .contact-form .btn-primary { align-self: flex-start; }
+
+        /* ---- FOOTER ---- */
+        footer {
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 2rem;
+        }
+        footer p { color: var(--text-muted); font-size: 0.85rem; }
+        footer span { color: var(--accent); }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .menu-icon { display: block; }
+            .hero-inner { flex-direction: column-reverse; text-align: center; }
+            .hero-desc { max-width: 100%; }
+            .hero-btns { justify-content: center; }
+            .hero-avatar { width: 180px; height: 180px; }
+            .about-inner { flex-direction: column; }
+            .bts-grid { grid-template-columns: 1fr; }
+            .bts-card.main-card { grid-column: 1; }
+            .contact-inner { grid-template-columns: 1fr; }
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { animation: fadeUp 0.7s ease forwards; }
+        .delay-1 { animation-delay: 0.15s; opacity: 0; }
+        .delay-2 { animation-delay: 0.3s; opacity: 0; }
+        .delay-3 { animation-delay: 0.45s; opacity: 0; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="#home" class="logo">Aïssar Mtimet</a>
+        <i class='bx bx-menu menu-icon' id="menu-icon"></i>
+        <nav id="navbar">
+            <a href="#home">Accueil</a>
+            <a href="#about">À propos</a>
+            <a href="#formation">Formation</a>
+            <a href="#bts-ciel">BTS CIEL</a>
+            <a href="#skills">Compétences</a>
+            <a href="#experiences">Expériences</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home">
+        <div class="hero-grid-bg"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-inner">
+            <div class="hero-text">
+                <div class="hero-tag fade-up">Étudiant BTS CIEL · Paris</div>
+                <h1 class="fade-up delay-1">Aïssar<br><span>Mtimet</span></h1>
+                <p class="hero-subtitle fade-up delay-2">// Électronique &amp; Systèmes Numériques</p>
+                <p class="hero-desc fade-up delay-2">
+                    Passionné par l'électricité, les systèmes de sécurité et l'électronique numérique.
+                    Fort d'une expérience terrain en installation de caméras, alarmes et câblage électrique,
+                    je prépare un BTS CIEL en alternance pour approfondir mon expertise technique.
+                </p>
+                <div class="hero-btns fade-up delay-3">
+                    <a href="#experiences" class="btn btn-primary">Voir mes expériences</a>
+                    <a href="assets/CV_Aissar_Mtimet.pdf" download class="btn btn-outline">Télécharger mon CV</a>
+                </div>
+            </div>
+            <div class="hero-avatar fade-up delay-2">
+                <i class='bx bx-bolt-circle avatar-icon'></i>
+                <span class="avatar-initials">AM</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2 class="heading">À <span>Propos</span></h2>
+        <div class="section-line"></div>
+        <div class="about-inner">
+            <div class="about-text">
+                <p>
+                    Je m'appelle <strong style="color:#fff">Aïssar Mtimet</strong>, j'ai grandi dans le 18e arrondissement de Paris
+                    et je me suis orienté très tôt vers les métiers techniques de l'électricité et des systèmes de sécurité.
+                    Après un Bac professionnel SSIHT, j'ai enchaîné plusieurs expériences en entreprise qui m'ont permis
+                    d'acquérir de solides compétences sur le terrain.
+                </p>
+                <p>
+                    J'ai effectué de nombreux stages chez <strong style="color:#fff">XF Protection</strong> (installation de caméras
+                    et d'alarmes), chez <strong style="color:#fff">RAYN Safety Security</strong> en Irlande, et chez
+                    <strong style="color:#fff">Kalitekna</strong> en électricité générale. Ces expériences m'ont appris
+                    la rigueur, la lecture de schémas techniques et le travail en équipe sur des chantiers variés.
+                </p>
+                <div class="about-objective">
+                    <h4>// Objectif professionnel</h4>
+                    <p>
+                        Poursuivre mes études en intégrant une école supérieure en alternance pour préparer un BTS CIEL
+                        et acquérir les connaissances nécessaires aux métiers de l'électronique et des systèmes numériques.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMATION / TIMELINE -->
+    <section id="formation">
+        <h2 class="heading">Mon <span>Parcours</span></h2>
+        <div class="section-line"></div>
+        <div class="timeline-wrap">
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-year">2025 – 2026</div>
+                <div class="tl-title">Formation Ima-protect</div>
+                <div class="tl-place">Formation professionnelle – Sécurité</div>
+                <div class="tl-desc">Formation spécialisée en systèmes de sécurité et de protection.</div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-year">2025 – 2026</div>
+                <div class="tl-title">BTS CIEL – 1ère année</div>
+                <div class="tl-place">CFA Aurlom – Paris</div>
+                <div class="tl-desc">
+                    Première année de BTS Cybersécurité, Informatique et réseaux, ÉLectronique.
+                    Formation axée sur les systèmes numériques, l'électronique et les réseaux.
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-year">2025 – 2026</div>
+                <div class="tl-title">BTS FED – 2ème année</div>
+                <div class="tl-place">Lycée Raspail – Paris</div>
+                <div class="tl-desc">Deuxième année de BTS Fluides Énergie Domotique.</div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-year">2024 – 2025</div>
+                <div class="tl-title">BTS FED – 1ère année</div>
+                <div class="tl-place">Lycée Maximilien Perret – Alfortville</div>
+                <div class="tl-desc">Première année de BTS Fluides Énergie Domotique, approfondissement des bases en électrotechnique et installations électriques.</div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-year">2021 – 2024</div>
+                <div class="tl-title">Bac professionnel SSIHT</div>
+                <div class="tl-place">Lycée Gustave Ferrié – Paris</div>
+                <div class="tl-desc">
+                    Systèmes de Sécurité-Incendie et d'Hygiène. Formation complète aux installations
+                    électriques basse tension, aux systèmes de détection incendie et de contrôle d'accès.
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BTS CIEL -->
+    <section id="bts-ciel">
+        <h2 class="heading">BTS <span>CIEL</span></h2>
+        <div class="section-line"></div>
+        <div class="bts-grid">
+
+            <div class="bts-card main-card">
+                <h3>Qu'est-ce que le BTS CIEL ?</h3>
+                <p>
+                    Le BTS CIEL (Cybersécurité, Informatique et réseaux, ÉLectronique) est un diplôme d'État
+                    de niveau Bac+2 reconnu par le RNCP (niveau 5). Il forme des techniciens supérieurs capables
+                    de concevoir, déployer et maintenir des systèmes électroniques, numériques et de communication.
+                </p>
+                <p>
+                    La formation allie des enseignements théoriques et des projets pratiques dans des domaines tels que
+                    l'électronique analogique et numérique, les systèmes embarqués, les réseaux et la cybersécurité.
+                    Elle prépare les étudiants à une insertion professionnelle directe ou à la poursuite d'études en licence ou école d'ingénieurs.
+                </p>
+            </div>
+
+            <div class="bts-card">
+                <h3>Option A – Systèmes numériques</h3>
+                <p>
+                    Cette option se concentre sur la conception et la maintenance de systèmes informatiques et réseaux.
+                    Les étudiants apprennent à configurer des équipements réseau, sécuriser des infrastructures
+                    et administrer des systèmes numériques complexes.
+                </p>
+                <p>
+                    Les diplômés exercent comme techniciens systèmes et réseaux, installateurs de systèmes
+                    de communication ou administrateurs d'infrastructures.
+                </p>
+            </div>
+
+            <div class="bts-card">
+                <h3>Option B – Électronique & Systèmes</h3>
+                <p>
+                    Cette option est orientée sur l'électronique embarquée, la programmation de microcontrôleurs
+                    et les systèmes de mesure. Elle couvre les circuits analogiques, numériques
+                    et la conception de cartes électroniques.
+                </p>
+                <p>
+                    Les débouchés incluent technicien en bureau d'études, électronicien industriel
+                    ou concepteur de systèmes embarqués pour des secteurs variés.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <h2 class="heading">Mes <span>Compétences</span></h2>
+        <div class="section-line"></div>
+        <div class="skills-grid">
+
+            <div class="skill-card">
+                <i class='bx bx-bolt'></i>
+                <h3>Électricité générale</h3>
+                <p>Câblage électrique, installation de tableaux, lecture et interprétation de schémas techniques basse tension.</p>
+            </div>
+
+            <div class="skill-card">
+                <i class='bx bx-shield'></i>
+                <h3>Systèmes de sécurité</h3>
+                <p>Installation et maintenance de caméras de surveillance, systèmes d'alarme intrusion, contrôle d'accès.</p>
+            </div>
+
+            <div class="skill-card">
+                <i class='bx bx-file'></i>
+                <h3>Schémas techniques</h3>
+                <p>Lecture et interprétation de plans électriques, schémas de câblage et documentation technique de chantier.</p>
+            </div>
+
+            <div class="skill-card">
+                <i class='bx bx-fire'></i>
+                <h3>Systèmes SSI</h3>
+                <p>Connaissances en systèmes de sécurité incendie, détection, désenfumage et hygiène acquises via le Bac SSIHT.</p>
+            </div>
+
+            <div class="skill-card">
+                <i class='bx bx-group'></i>
+                <h3>Travail en équipe</h3>
+                <p>Expériences multiples en environnement professionnel, polyvalence sur chantier et adaptation aux contraintes terrain.</p>
+            </div>
+
+            <div class="skill-card">
+                <i class='bx bx-network-chart'></i>
+                <h3>Bases réseau</h3>
+                <p>Notions d'adressage <strong>IP</strong>, configuration de réseaux <strong>LAN</strong> et <strong>Wi-Fi</strong>. Compréhension des topologies réseau pour l'intégration des systèmes de sécurité connectés.</p>
+            </div>
+
+            <div class="skill-card">
+                <i class='bx bx-world'></i>
+                <h3>Langues</h3>
+                <p><strong>Français</strong> – Langue maternelle<br><strong>Anglais</strong> – Niveau intermédiaire (expérience en Irlande)</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- EXPERIENCES -->
+    <section id="experiences">
+        <h2 class="heading">Mes <span>Expériences</span></h2>
+        <div class="section-line"></div>
+        <div class="exp-list">
+
+            <div class="exp-card" style="border-color: var(--accent);">
+                <div class="exp-icon" style="background:rgba(245,166,35,0.18);"><i class='bx bx-buildings'></i></div>
+                <div class="exp-body">
+                    <h3>Kamveille – Alternance <span style="font-size:0.7rem;background:var(--accent);color:#0a0c0f;padding:2px 8px;margin-left:8px;font-family:'Space Mono',monospace;letter-spacing:1px;vertical-align:middle;">EN COURS</span></h3>
+                    <div class="exp-dates">2025 – 2026 · 40 Rue du Professeur Gosset</div>
+                    <p>
+                        Installateur / technicien sécurité en alternance. Installation et maintenance de systèmes
+                        de vidéosurveillance, alarmes et contrôle d'accès. Intervention sur site, câblage,
+                        paramétrage et mise en service des équipements de sécurité chez les clients.
+                    </p>
+                </div>
+            </div>
+
+            <div class="exp-card">
+                <div class="exp-icon"><i class='bx bx-camera'></i></div>
+                <div class="exp-body">
+                    <h3>XF Protection – Stage Récurrent</h3>
+                    <div class="exp-dates">Mai–Juil. 2025 | Janv.–Fév. 2024 | Mars–Avr. 2023 | Nov.–Déc. 2022</div>
+                    <p>
+                        Installation de systèmes de vidéosurveillance (caméras IP, analogiques) et d'alarmes intrusion.
+                        Câblage, paramétrage des équipements, tests de fonctionnement et remise en service auprès des clients.
+                        Expérience répétée démontrant la confiance accordée par l'entreprise.
+                    </p>
+                </div>
+            </div>
+
+            <div class="exp-card">
+                <div class="exp-icon"><i class='bx bx-shield-quarter'></i></div>
+                <div class="exp-body">
+                    <h3>RAYN Safety Security – Irlande</h3>
+                    <div class="exp-dates">Septembre – Octobre 2023</div>
+                    <p>
+                        Stage en Irlande au sein d'une entreprise spécialisée en systèmes de sécurité.
+                        Installation et maintenance de systèmes d'alarme et de contrôle d'accès dans un contexte
+                        international, renforçant mes compétences en anglais professionnel technique.
+                    </p>
+                </div>
+            </div>
+
+            <div class="exp-card">
+                <div class="exp-icon"><i class='bx bx-plug'></i></div>
+                <div class="exp-body">
+                    <h3>Kalitekna – Électricité générale</h3>
+                    <div class="exp-dates">Mai – Juin 2022</div>
+                    <p>
+                        Stage en électricité générale : pose de chemins de câbles, tirage de câbles,
+                        raccordement d'appareillage et mise en service d'installations électriques sous la supervision
+                        d'électriciens qualifiés.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2 class="heading">Me <span>Contacter</span></h2>
+        <div class="section-line"></div>
+        <div class="contact-inner">
+
+            <div class="contact-info">
+                <h3 style="font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem;">Informations</h3>
+
+                <div class="contact-item">
+                    <i class='bx bx-phone'></i>
+                    <p><a href="tel:0669249826">06 69 24 98 26</a></p>
+                </div>
+                <div class="contact-item">
+                    <i class='bx bx-envelope'></i>
+                    <p><a href="mailto:aissar.mtimet@gmail.com">aissar.mtimet@gmail.com</a></p>
+                </div>
+                <div class="contact-item">
+                    <i class='bx bx-flag'></i>
+                    <p>Anglais – Niveau intermédiaire</p>
+                </div>
+                <div class="contact-item">
+                    <i class='bx bxl-github'></i>
+                    <p><a href="https://github.com/ton-username" target="_blank">github.com/ton-username</a></p>
+                </div>
+                <a href="assets/CV_Aissar_Mtimet.pdf" download class="btn btn-outline" style="margin-top:0.5rem;display:inline-flex;align-items:center;gap:0.5rem;">
+                    <i class='bx bx-download'></i> Télécharger mon CV
+                </a>
+            </div>
+
+            <form class="contact-form" action="mailto:aissar.mtimet@gmail.com" method="POST" enctype="text/plain">
+                <div style="display:flex;gap:1rem;">
+                    <input type="text" name="prenom" placeholder="Prénom" required style="flex:1">
+                    <input type="text" name="nom" placeholder="Nom" required style="flex:1">
+                </div>
+                <input type="email" name="email" placeholder="Adresse e-mail" required>
+                <input type="text" name="sujet" placeholder="Sujet" required>
+                <textarea name="message" placeholder="Votre message" rows="6" required></textarea>
+                <button type="submit" class="btn btn-primary">Envoyer le message</button>
+            </form>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 <span>Aïssar Mtimet</span> – Tous droits réservés</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuIcon = document.getElementById('menu-icon');
+        const navbar = document.getElementById('navbar');
+        menuIcon.addEventListener('click', () => {
+            navbar.style.display = navbar.style.display === 'flex' ? 'none' : 'flex';
+            navbar.style.flexDirection = 'column';
+            navbar.style.position = 'absolute';
+            navbar.style.top = '64px';
+            navbar.style.left = '0';
+            navbar.style.right = '0';
+            navbar.style.background = 'rgba(10,12,15,0.98)';
+            navbar.style.padding = '1.5rem 5vw';
+            navbar.style.gap = '1.2rem';
+            navbar.style.borderBottom = '1px solid rgba(245,166,35,0.18)';
+        });
+
+        // Close mobile nav on link click
+        navbar.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                if (window.innerWidth < 768) navbar.style.display = 'none';
+            });
+        });
+
+        // Active nav highlighting on scroll
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 80) current = s.getAttribute('id');
+            });
+            document.querySelectorAll('nav a').forEach(a => {
+                a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+            });
+        });
+    </script>
+
+</body>
+</html>
